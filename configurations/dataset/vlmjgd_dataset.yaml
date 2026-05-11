@@ -1,0 +1,41 @@
+defaults:
+  - base_dataset
+
+# VLMjgd (PnP Red Lego → Brown Bowl + random) — single-arm 7-DoF trajectories.
+# Stored as ALOHA-style HDF5 by scripts/data_collection/convert_vlmjgd_to_hdf5.py.
+# action_mode=joint is the 7-D passthrough already in action_utils.py.
+
+dataset_dir: data/vlmjgd
+horizon: 16
+val_horizon: 16
+aug_mode: none
+n_frames: ${dataset.horizon}
+observation_shape: [3, "${dataset.resolution}", "${dataset.resolution}"]
+context_length: 2
+frame_skip: ${dataset.skip_frame}
+skip_frame: 1
+pad_after: 7
+pad_before: 1
+rotation_rep: rotation_6d
+seed: 42
+val_ratio: 0.1
+skip_idx: 1
+use_cache: true
+resolution: 128
+obs_keys: [camera_1_color]
+low_dim_keys: []
+delta_action: false
+goal_sample: intermediate
+action_mode: joint
+load_mask: false
+shape_meta:
+  action:
+    shape:
+    - 7
+  obs:
+    camera_1_color:
+      shape:
+      - 3  # C
+      - 128  # H
+      - 128  # W
+      type: rgb
